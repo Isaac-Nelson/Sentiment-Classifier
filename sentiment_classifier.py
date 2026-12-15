@@ -68,4 +68,20 @@ print(f"Best macro-F1: {grid.best_score_:.4f}  (baseline: 0.9130)")
 print(f"Best params: {grid.best_params_}")
 
 
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+
+# Confusion Matrix
+best_model = grid.best_estimator_
+y_pred_best = best_model.predict(X_test)
+
+print("---- Tuned Model: Test Set ----")
+print(classification_report(y_test, y_pred_best, target_names=['Negative', 'Positive']))
+
+ConfusionMatrixDisplay.from_predictions(y_test, y_pred_best, normalize='true', values_format='.1%', cmap='Blues')
+
+plt.title("Sentiment Confusion Matrix")
+plt.xlabel("Predicted Sentiment")
+plt.ylabel("Actual Sentiment")
+plt.savefig("confusion_matrix.png", dpi=150, bbox_inches='tight')
+plt.show()
